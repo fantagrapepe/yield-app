@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>配当計算アプリ</title>
+
+  <style>
+
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+
+    .card {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  margin-bottom: 20px;
+}
+
+    input {
+      background-color: #2a2a2a;
+      color: white;
+      border: 1px solid #555;
+      padding: 8px;
+      border-radius: 8px;
+      width: 200px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+
+    #resultBox {
+      margin-top: 20px;
+    }
+
+    .result {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+
+    .highlight {
+      font-size: 28px;
+      font-weight: bold;
+      color: #4ade80;
+      margin-top: 10px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>配当計算アプリ</h1>
+
+    <p>株価</p>
+    <input id="price" type="number">
+
+    <p>1株配当</p>
+    <input id="dividend" type="number">
+
+    <p>株数</p>
+    <input id="shares" type="number" step="100">
+
+    <p>年間優待額</p>
+    <input id="benefit" type="number">
+
+    <button onclick="calc()">
+      計算
+    </button>
+
+    <div id="resultBox">
+
+      <p id="yieldResult" class="result"></p>
+      <p id="benefitResult" class="result"></p>
+      <p id="totalYieldResult" class="result"></p>
+      <p id="totalResult" class="result"></p>
+
+      <p id="totalIncomeResult" class="highlight"></p>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // 入力復元
+    window.onload = function() {
+      document.getElementById("price").value =
+        localStorage.getItem("price") || "";
+
+      document.getElementById("dividend").value =
+        localStorage.getItem("dividend") || "";
+
+      document.getElementById("shares").value =
+        localStorage.getItem("shares") || "";
+
+      document.getElementById("benefit").value =
+        localStorage.getItem("benefit") || "";
+    };
+
+    function calc() {
+
+      const price =
+        Number(document.getElementById("price").value);
+
+      const dividend =
+        Number(document.getElementById("dividend").value);
+
+      const shares =
+        Number(document.getElementById("shares").value);
+
+      const benefit =
+        Number(document.getElementById("benefit").value);
+
+      // 投資額
+      const investment =
+        price * shares;
+
+      // 配当利回り
+      const dividendYield =
+        (dividend / price) * 100;
+
+      // 優待利回り
+      const benefitYield =
+        (benefit / investment) * 100;
+
+      // 総合利回り
+      const totalYield =
+        dividendYield + benefitYield;
+
+      // 年間配当
+      const totalDividend =
+        dividend * shares;
+
+      // 総合収入
+      const totalIncome =
+        totalDividend + benefit;
+
+      // 表示
+      document.getElementById("yieldResult").innerText =
+        "配当利回り: " + dividendYield.toFixed(2) + "%";
+
+      document.getElementById("benefitResult").innerText =
+        "優待利回り: " + benefitYield.toFixed(2) + "%";
+
+      document.getElementById("totalYieldResult").innerText =
+        "総合利回り: " + totalYield.toFixed(2) + "%";
+
+      document.getElementById("totalResult").innerText =
+        "年間配当: " + totalDividend.toLocaleString() + "円";
+
+      document.getElementById("totalIncomeResult").innerText =
+        "年間総額(優待込み): " + totalIncome.toLocaleString() + "円";
+
+      // 保存
+      localStorage.setItem("price", price);
+      localStorage.setItem("dividend", dividend);
+      localStorage.setItem("shares", shares);
+      localStorage.setItem("benefit", benefit);
+    }
+
+  </script>
+
+</body>
+</html>
